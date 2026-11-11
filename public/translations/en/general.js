@@ -1,15 +1,16 @@
 export default {
   about: {
-    english: 'English: conversational / technical',
+    english: 'English: upper-intermediate (B2), technical',
     facts: [
-      { label: 'Software development', value: '4+ years' },
-      { label: 'Professional experience', value: '3+ years' },
+      { label: 'Software development', value: '4 years' },
+      { label: 'Professional experience', value: '3 years' },
       { label: 'Focus', value: 'Full Stack' },
+      { label: 'Education', value: 'Bachiller en Ciencias · self-taught' },
     ],
     languagesTitle: 'Languages',
     spanish: 'Spanish: native',
     summary:
-      'I have spent more than four years developing software and more than three building web applications that are already in use. I work across the whole cycle: implementation, code review, QA, and release. I care about software that is clear for the people using it and sustainable for the people maintaining it.',
+      'I have spent four years programming and three of them professionally, building and maintaining production web applications. I cover the full cycle: REST APIs, data-heavy interfaces, authentication, files, automations, and environment-based deployments, from implementation and code review through QA and production. I use Cursor, Claude Code, and OpenCode in that workflow, and I validate each change with review, tests, linters, and QA.',
     title: 'About',
   },
   contact: {
@@ -29,23 +30,26 @@ export default {
       {
         company: 'Foco en obra',
         highlights: [
-          'Built FocoAcredita, the contractor accreditation portal, almost single-handedly: React and TypeScript frontend from scratch (14 modules) and its Node.js API, with document validation and expiry tracking.',
-          'Developed 20+ modules of the main platform, in three languages: contractor accreditation, alerts and findings, labor control and forecasting, construction progress, and commercial management.',
-          'Designed and built the REST APIs behind those modules with Node.js, Express, and TypeScript on SQL Server, with JWT authentication, Azure Blob Storage, and email and WhatsApp notifications.',
-          'Built data-heavy interfaces: grids with inline editing, a custom virtualized tree grid, multi-step forms, and dashboards (Ant Design, KendoReact).',
-          'Maintained and extended the legacy platform (React, Redux), including a 6-step quality protocol wizard and restrictions control.',
+          'After working on the Node API and both frontend versions, I built FocoAcredita, the contractor accreditation portal, on my own: a React and TypeScript frontend and a Node.js API, now in production, covering workers, vehicles, and work centers.',
+          'Designed per-contractor document validation for workers, vehicles, and machines, with expiry tracking and requirements by accreditation process.',
+          'Developed 20+ full-stack modules of the main platform, in Spanish, English, and Portuguese: cost, prevention, construction progress, commercial, and quality protocols.',
+          'Designed the REST APIs for those modules with Node.js, Express, and TypeScript on SQL Server, with JWT, roles and permissions, Azure Blob Storage, and email and WhatsApp notifications.',
+          'Rebuilt the labor control and forecasting module as a second version, the most complex one.',
+          'Built the initial version of PrevenIA, an AI-powered risk-prevention alert module fed by on-site cameras, from alerts to findings.',
+          'Built data-heavy interfaces: grids with inline editing, a custom virtualized tree grid, multi-step forms, and dashboards (Ant Design, KendoReact), with Jest and Vitest tests.',
+          'Did code reviews and worked with internal and external clients, stakeholders, design (Figma), and QA.',
         ],
         location: 'Chile (Remote)',
-        period: 'Aug 2024 – Present',
+        period: 'Aug 2024 – Oct 2026',
         role: 'Full Stack Developer · Full-time',
-        summary: 'Accreditation portal, platform modules, and their APIs in production.',
+        summary: 'Accreditation portal, platform modules, and their APIs, in production.',
       },
       {
         company: 'La Fórmula',
         highlights: [
-          "Developed two products for the consultancy's clients, now in production, handling the backend, frontend, and architecture.",
-          'Signage System: real-time digital signage platform with an admin panel, API, and player app (React, TypeScript, Socket.IO, Express, Prisma, PostgreSQL).',
-          'Río Frío Control Center: management dashboard API integrating Chipax (finance) and Buk (HR) for accounts receivable and payable, cash flow, and headcount KPIs.',
+          'Designed the architecture and built the frontend and backend of two products now in production, with another developer supporting the backend.',
+          'Signage System: real-time digital signage platform, in production, with an admin panel, API, and player app (React, TypeScript, Socket.IO, Express, Prisma, PostgreSQL).',
+          'Río Frío Control Center: management dashboard (API and React frontend) integrating Chipax (finance), Buk (HR), and Rindegastos (expenses): accounts receivable and payable, committed cash flow, supplier payment proposals, and headcount KPIs.',
         ],
         location: 'Chile (Remote)',
         period: 'Feb 2026 – Sep 2026',
@@ -55,7 +59,7 @@ export default {
       {
         company: 'Talent360',
         highlights: [
-          'Developed automated PDF report generation on the backend using Node.js, Express, Puppeteer, and Handlebars.',
+          'Developed automated PDF report generation on the backend using Node.js, Express, Puppeteer, and Handlebars, cutting generation time from hours to minutes.',
           'Designed data models, migrations, and database queries in PostgreSQL using Prisma ORM.',
           'Built React and TypeScript views with search, filtering, server-side pagination, and Excel export.',
         ],
@@ -68,11 +72,12 @@ export default {
         company: 'Teampers CRM',
         highlights: [
           'Rebuilt the frontend of a production PHP/Symfony web application with HTML5, CSS3, and jQuery, using responsive interfaces and reusable UI components to standardize its design.',
+          'Developed new frontend features beyond the redesign, and maintained the production application: bug fixing and integration with the PHP/Symfony backend.',
         ],
         location: 'Spain (Remote)',
         period: 'Nov 2023 – Nov 2025',
         role: 'Frontend Developer · Freelance (hourly)',
-        summary: 'Rebuilt interface of a CRM that was already in production.',
+        summary: 'Rebuilt and maintained interface of a CRM that was already in production.',
       },
     ],
     title: 'Experience',
@@ -81,7 +86,7 @@ export default {
     note: 'Full Stack Developer · React, TypeScript, and Node.js',
   },
   hero: {
-    availability: 'Remote · Open to international opportunities',
+    availability: 'Remote · Available as a contractor, freelance, or full-time',
     contact: 'Contact',
     downloadCv: 'Download resume (EN)',
     name: 'Marlon José Uzcátegui Contreras',
@@ -144,15 +149,15 @@ export default {
       {
         context: 'Foco en obra',
         decisions: [
-          'Validation, authentication, and OpenAPI documentation belong in the API.',
+          'Validation, authentication, and role control belong in the API.',
           'Complex screens rely on reusable data components.',
           'Each change goes through review, quality checks, and separate QA and production deployments.',
         ],
         id: 'operations-platform',
         problem:
-          'New features had to land in an application people were already using, across the API, interface, files, and release.',
+          'An accreditation portal and new modules had to land in an application people were already using, across the API, interface, files, and release.',
         solution:
-          'I delivered end-to-end features: REST APIs, data-heavy screens, file uploads, notifications, and internationalization.',
+          'I delivered FocoAcredita and 20+ modules end to end: REST APIs, data-heavy screens, file uploads, notifications, and internationalization in three languages.',
         technologies: [
           'React',
           'TypeScript',
@@ -162,7 +167,6 @@ export default {
           'TypeORM',
           'JWT',
           'Azure Blob Storage',
-          'Swagger',
           'i18next',
         ],
         title: 'End-to-end features in a production application',
@@ -178,7 +182,7 @@ export default {
         problem:
           'The product needed repeatable reports and a way to query information without a manual process.',
         solution:
-          'I built backend PDF generation and views with search, filters, pagination, and export.',
+          'I built backend PDF generation that went from hours to minutes, and views with search, filters, pagination, and export.',
         technologies: [
           'React',
           'TypeScript',
@@ -201,7 +205,7 @@ export default {
         problem:
           'The CRM frontend was inconsistent and difficult to maintain while the system remained in use.',
         solution:
-          'I rebuilt the interface with HTML, CSS, and jQuery, coordinating the changes with the PHP/Symfony backend.',
+          'I rebuilt the interface with HTML, CSS, and jQuery, added new features, and kept the system in production, coordinating the changes with the PHP/Symfony backend.',
         technologies: ['HTML5', 'CSS3', 'jQuery', 'PHP', 'Symfony'],
         title: 'A more maintainable interface for a production CRM',
       },
@@ -220,18 +224,24 @@ export default {
           'TypeScript',
           'JavaScript',
           'Next.js',
+          'React Router',
           'React Native',
           'Redux',
           'Vite',
           'Tailwind CSS',
+          'Sass',
           'Ant Design',
+          'MUI',
           'KendoReact',
+          'i18next',
+          'HTML5',
+          'CSS3',
         ],
         title: 'Frontend',
       },
       {
         id: 'backend',
-        items: ['Node.js', 'Express', 'NestJS', 'REST', 'JWT', 'Joi', 'Swagger', 'Puppeteer'],
+        items: ['Node.js', 'Express', 'REST', 'Socket.IO', 'JWT', 'Zod', 'Twig', 'Puppeteer'],
         title: 'Backend',
       },
       {
@@ -244,12 +254,15 @@ export default {
         items: [
           'Azure Blob Storage',
           'Docker',
+          'GitHub Actions',
           'Git',
           'GitHub',
+          'Bitbucket',
+          'Jest',
+          'Vitest',
           'ESLint',
           'Prettier',
-          'Husky',
-          'i18next',
+          'Sentry',
         ],
         title: 'Tools',
       },

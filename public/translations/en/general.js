@@ -2,15 +2,14 @@ export default {
   about: {
     english: 'English: upper-intermediate (B2), technical',
     facts: [
-      { label: 'Software development', value: '4 years' },
-      { label: 'Professional experience', value: '3 years' },
+      { label: 'Experience', value: '5 years' },
       { label: 'Focus', value: 'Full Stack' },
       { label: 'Education', value: 'Bachiller en Ciencias · self-taught' },
     ],
     languagesTitle: 'Languages',
     spanish: 'Spanish: native',
     summary:
-      'I have spent four years programming and three of them professionally, building and maintaining production web applications. I cover the full cycle: REST APIs, data-heavy interfaces, authentication, files, automations, and environment-based deployments, from implementation and code review through QA and production. I use Cursor, Claude Code, and OpenCode in that workflow, and I validate each change with review, tests, linters, and QA.',
+      'I have 5 years of experience building and maintaining production web applications. I cover the full cycle: REST APIs, data-heavy interfaces, authentication, files, automations, and environment-based deployments, from implementation and code review through QA and production. I use Cursor, Claude Code, Codex, and OpenCode in that workflow, and I validate each change with review, tests, linters, and QA.',
     title: 'About',
   },
   contact: {
@@ -120,7 +119,7 @@ export default {
   },
   process: {
     intro: 'How a change moves from definition to release.',
-    note: "I use Cursor, Claude Code, and OpenCode to shorten implementation, debugging, and review. The result still goes through lint, types, the build, and the repository's patterns.",
+    note: "I use Cursor, Claude Code, Codex, and OpenCode to shorten implementation, debugging, and review. The result still goes through lint, types, the build, and the repository's patterns.",
     steps: [
       {
         description:

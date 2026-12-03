@@ -2,15 +2,14 @@ export default {
   about: {
     english: 'Inglés: intermedio alto (B2), técnico',
     facts: [
-      { label: 'Desarrollo de software', value: '4 años' },
-      { label: 'Experiencia profesional', value: '3 años' },
+      { label: 'Experiencia', value: '5 años' },
       { label: 'Enfoque', value: 'Full Stack' },
       { label: 'Formación', value: 'Bachiller en Ciencias · autodidacta' },
     ],
     languagesTitle: 'Idiomas',
     spanish: 'Español: nativo',
     summary:
-      'Llevo cuatro años programando y tres de ellos de forma profesional, construyendo y manteniendo aplicaciones web en producción. Cubro el ciclo completo: APIs REST, interfaces con muchos datos, autenticación, archivos, automatizaciones y despliegues por entorno, de la implementación y la revisión de código a QA y producción. Uso Cursor, Claude Code y OpenCode en ese flujo, y valido cada cambio con revisión, pruebas, linters y QA.',
+      'Tengo 5 años de experiencia construyendo y manteniendo aplicaciones web en producción. Cubro el ciclo completo: APIs REST, interfaces con muchos datos, autenticación, archivos, automatizaciones y despliegues por entorno, de la implementación y la revisión de código a QA y producción. Uso Cursor, Claude Code, Codex y OpenCode en ese flujo, y valido cada cambio con revisión, pruebas, linters y QA.',
     title: 'Sobre mí',
   },
   contact: {
@@ -121,7 +120,7 @@ export default {
   },
   process: {
     intro: 'Así llevo un cambio desde la definición hasta la publicación.',
-    note: 'Uso Cursor, Claude Code y OpenCode para acortar la implementación, la depuración y la revisión. El resultado pasa por lint, tipos, build y los patrones del repositorio.',
+    note: 'Uso Cursor, Claude Code, Codex y OpenCode para acortar la implementación, la depuración y la revisión. El resultado pasa por lint, tipos, build y los patrones del repositorio.',
     steps: [
       {
         description:

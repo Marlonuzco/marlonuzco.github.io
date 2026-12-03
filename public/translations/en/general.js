@@ -100,8 +100,7 @@ export default {
     label: 'Language',
   },
   meta: {
-    description:
-      'Portfolio of Marlon José Uzcátegui Contreras, a Full Stack developer. React, TypeScript, and Node.js.',
+    description: 'Marlon Uzcátegui, Full Stack Developer. React, TypeScript, and Node.js.',
     title: 'Marlon Uzcátegui — Full Stack Developer',
   },
   nav: {

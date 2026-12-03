@@ -1,4 +1,4 @@
-# Portafolio de Marlon Uzcátegui
+# Sitio web de Marlon Uzcátegui
 
 Sitio personal de una página, bilingüe y estático, construido con React, TypeScript y Vite.
 

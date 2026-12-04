@@ -793,6 +793,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.account-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .job .sum {
   font-weight: 500;
 }

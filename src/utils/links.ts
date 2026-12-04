@@ -3,6 +3,7 @@ import type { Language } from '@/services/i18n/types';
 export const contactLinks = {
   email: 'mailto:marlonjoseuzca@gmail.com',
   github: 'https://github.com/Marlonuzco',
+  githubFoco: 'https://github.com/muzcateguifocoenobra',
   linkedin: 'https://www.linkedin.com/in/marlon-uzc%C3%A1tegui-61a0a123b/',
 } as const;
 

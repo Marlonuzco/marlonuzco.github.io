@@ -1,5 +1,8 @@
 import type { JobProps } from '@/sections/Experience/types';
 
+import { ExternalLink } from '@/components/ExternalLink';
+import { contactLinks } from '@/utils/links';
+
 const commentMark = '//';
 
 export const Job = ({ index, job }: JobProps) => (
@@ -11,6 +14,21 @@ export const Job = ({ index, job }: JobProps) => (
     <p className="ln tx-small">{job.role}</p>
     <p className="ln tx-small">{job.location}</p>
     <p className="ln ln-gap tx-body sum">{job.summary}</p>
+    {job.account ? (
+      <p className="ln tx-body">
+        {[
+          job.account.before,
+          <ExternalLink
+            className="account-link"
+            href={contactLinks.githubFoco}
+            key={job.account.handle}
+          >
+            {job.account.handle}
+          </ExternalLink>,
+          job.account.after,
+        ]}
+      </p>
+    ) : null}
     {job.overview ? <p className="ln tx-small">{job.overview}</p> : null}
     {job.modules?.map((module) => (
       <div className="mod" key={module.title}>

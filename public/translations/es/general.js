@@ -25,7 +25,15 @@ export default {
   contact: {
     address: 'marlonjoseuzca@gmail.com',
     email: 'Correo',
+    focoAccount: {
+      after:
+        '. Esa cuenta es de Foco y ahí están las contribuciones de ese trabajo. Mi perfil personal es Marlonuzco, el personal y el principal.',
+      before: 'En Foco en obra usé el siguiente perfil de GitHub por reglas de la empresa: ',
+      handle: 'muzcateguifocoenobra',
+    },
     github: 'GitHub',
+    githubFoco: 'GitHub (Foco)',
+    githubFocoHandle: 'github.com/muzcateguifocoenobra',
     githubHandle: 'github.com/Marlonuzco',
     intro:
       'Si quieres conversar sobre un proyecto o una oportunidad, puedes escribirme o revisar mi trabajo.',
@@ -38,6 +46,12 @@ export default {
     intro: 'Experiencia reciente construyendo y manteniendo software en producción.',
     jobs: [
       {
+        account: {
+          after:
+            '. Esa cuenta es de Foco y ahí están las contribuciones de ese trabajo. Mi perfil personal es Marlonuzco, el personal y el principal.',
+          before: 'En Foco en obra usé el siguiente perfil de GitHub por reglas de la empresa: ',
+          handle: 'muzcateguifocoenobra',
+        },
         company: 'Foco en obra',
         highlights: [
           'Hice code reviews y trabajé con clientes internos y externos, stakeholders, diseño (Figma) y QA.',

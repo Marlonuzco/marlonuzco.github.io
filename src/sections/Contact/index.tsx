@@ -7,8 +7,15 @@ import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { contactLinks } from '@/utils/links';
 
+type AccountNote = {
+  after: string;
+  before: string;
+  handle: string;
+};
+
 export const Contact = () => {
   const { t } = useTranslation();
+  const focoAccount = t('contact.focoAccount', { returnObjects: true }) as AccountNote;
   const newTab = <span className="sr-only">{` ${t('contact.newTab')}`}</span>;
   const arrow = (
     <span className="arr">
@@ -41,6 +48,27 @@ export const Contact = () => {
           </span>
           {arrow}
         </ExternalLink>
+        <ExternalLink className="ln row-link" href={contactLinks.githubFoco}>
+          <span className="k">{t('contact.githubFoco')}</span>
+          <span className="val">
+            {t('contact.githubFocoHandle')}
+            {newTab}
+          </span>
+          {arrow}
+        </ExternalLink>
+        <p className="ln tx-body">
+          {[
+            focoAccount.before,
+            <ExternalLink
+              className="account-link"
+              href={contactLinks.githubFoco}
+              key={focoAccount.handle}
+            >
+              {focoAccount.handle}
+            </ExternalLink>,
+            focoAccount.after,
+          ]}
+        </p>
       </EditorPane>
     </Section>
   );

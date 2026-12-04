@@ -1,4 +1,5 @@
 export type ExperienceJob = {
+  account?: ExperienceAccount;
   company: string;
   highlights: string[];
   location: string;
@@ -12,6 +13,12 @@ export type ExperienceJob = {
 export type JobProps = {
   index: number;
   job: ExperienceJob;
+};
+
+type ExperienceAccount = {
+  after: string;
+  before: string;
+  handle: string;
 };
 
 type ExperienceModule = {

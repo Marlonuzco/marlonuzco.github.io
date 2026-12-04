@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { PaneHead } from '@/components/EditorPane';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 
@@ -14,10 +15,13 @@ export const Technologies = () => {
   return (
     <Section id="skills">
       <SectionHeading intro={t('skills.intro')} title={t('skills.title')} />
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {groups.map((group) => (
-          <Group group={group} key={group.id} />
-        ))}
+      <div className="pane skills">
+        <PaneHead file="skills.json" />
+        <div className="pane-body tight">
+          {groups.map((group) => (
+            <Group group={group} key={group.id} />
+          ))}
+        </div>
       </div>
     </Section>
   );

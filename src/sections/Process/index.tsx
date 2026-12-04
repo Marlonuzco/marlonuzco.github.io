@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { EditorPane } from '@/components/EditorPane';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 
@@ -14,12 +15,14 @@ export const Process = () => {
   return (
     <Section id="process">
       <SectionHeading intro={t('process.intro')} title={t('process.title')} />
-      <ol className="border-line mt-12 max-w-3xl border-l">
-        {steps.map((step, index) => (
-          <Step index={index} key={step.title} step={step} />
-        ))}
-      </ol>
-      <p className="text-muted mt-8 max-w-3xl text-sm leading-6">{t('process.note')}</p>
+      <EditorPane className="term" extension="process" file="zsh">
+        <ol className="steps">
+          {steps.map((step, index) => (
+            <Step index={index} key={step.title} step={step} />
+          ))}
+        </ol>
+        <p className="ln ln-nn tx-comment tx-small mt-[1.4rem]">{`// ${t('process.note')}`}</p>
+      </EditorPane>
     </Section>
   );
 };

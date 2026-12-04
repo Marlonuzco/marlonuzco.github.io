@@ -1,5 +1,5 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Language } from '@/services/i18n/types';
@@ -18,6 +18,7 @@ export const Header = () => {
   const { theme, toggleTheme } = useTheme();
   const [activeId, setActiveId] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const items: NavigationItem[] = [
     { href: '#about', label: t('nav.about') },
@@ -60,6 +61,7 @@ export const Header = () => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsOpen(false);
+        menuButton.current?.focus();
       }
     };
 
@@ -74,33 +76,22 @@ export const Header = () => {
     setIsOpen(false);
   };
 
-  const linkClass = (href: string, mobile = false) => {
-    const isActive = activeId === href;
-
-    if (mobile) {
-      return isActive ? 'text-ink block py-1 text-base font-semibold' : 'block py-1 text-base';
-    }
-
-    return isActive ? 'text-ink text-sm font-semibold' : 'text-muted hover:text-ink text-sm';
-  };
-
   return (
-    <header className="border-line/80 bg-bg/90 fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md">
-      <a
-        className="focus:bg-surface sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2"
-        href="#content"
-      >
+    <header className="site-header">
+      <a className="skip-link" href="#content">
         {t('nav.skip')}
       </a>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <a className="text-sm font-semibold tracking-wide" href="#top">
-          {t('nav.shortName')}
+      <div className="site-bar site-wrap">
+        <a className="brand" href="#top">
+          <span aria-hidden="true" className="brand-mark">
+            MU
+          </span>
+          <span className="brand-name">{t('nav.shortName')}</span>
         </a>
-        <nav aria-label={t('nav.label')} className="hidden items-center gap-5 lg:flex">
+        <nav aria-label={t('nav.label')} className="nav-desk">
           {items.map((item) => (
             <a
               aria-current={activeId === item.href ? 'true' : undefined}
-              className={linkClass(item.href)}
               href={item.href}
               key={item.href}
               onClick={() => {
@@ -111,18 +102,11 @@ export const Header = () => {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <div
-            aria-label={t('language.label')}
-            className="border-line bg-surface flex rounded-full border p-1"
-            role="group"
-          >
+        <div className="tools">
+          <div aria-label={t('language.label')} className="lang" role="group">
             {languageOptions.map((option) => (
               <button
                 aria-pressed={language === option}
-                className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                  language === option ? 'bg-primary text-primary-contrast' : 'text-muted'
-                }`}
                 key={option}
                 onClick={() => {
                   changeLanguage(option);
@@ -135,8 +119,9 @@ export const Header = () => {
           </div>
           <button
             aria-label={theme === 'dark' ? t('theme.light') : t('theme.dark')}
-            className="border-line bg-surface text-ink rounded-full border p-2"
+            className="icon-btn"
             onClick={toggleTheme}
+            title={theme === 'dark' ? t('theme.light') : t('theme.dark')}
             type="button"
           >
             {theme === 'dark' ? (
@@ -149,10 +134,11 @@ export const Header = () => {
             aria-controls="mobile-navigation"
             aria-expanded={isOpen}
             aria-label={isOpen ? t('nav.close') : t('nav.open')}
-            className="border-line bg-surface rounded-full border p-2 lg:hidden"
+            className="icon-btn menu-btn"
             onClick={() => {
               setIsOpen((current) => !current);
             }}
+            ref={menuButton}
             type="button"
           >
             {isOpen ? <X aria-hidden="true" size={16} /> : <Menu aria-hidden="true" size={16} />}
@@ -160,28 +146,20 @@ export const Header = () => {
         </div>
       </div>
       {isOpen ? (
-        <nav
-          aria-label={t('nav.label')}
-          className="border-line border-t px-5 py-4 lg:hidden"
-          id="mobile-navigation"
-        >
-          <ul className="mx-auto flex max-w-6xl flex-col gap-3">
-            {items.map((item) => (
-              <li key={item.href}>
-                <a
-                  aria-current={activeId === item.href ? 'true' : undefined}
-                  className={linkClass(item.href, true)}
-                  href={item.href}
-                  onClick={() => {
-                    setActiveId(item.href);
-                    closeMenu();
-                  }}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label={t('nav.label')} className="nav-mob site-wrap" id="mobile-navigation">
+          {items.map((item) => (
+            <a
+              aria-current={activeId === item.href ? 'true' : undefined}
+              href={item.href}
+              key={item.href}
+              onClick={() => {
+                setActiveId(item.href);
+                closeMenu();
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       ) : null}
     </header>

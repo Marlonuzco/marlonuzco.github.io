@@ -5,6 +5,7 @@ import { I18nextProvider } from 'react-i18next';
 import { App } from '@/app';
 import i18n, { ready } from '@/services/i18n';
 import '@/styles/tailwind.css';
+import '@/styles/editor.css';
 
 const root = document.getElementById('root');
 

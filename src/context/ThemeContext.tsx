@@ -20,11 +20,7 @@ const readInitialTheme = (): Theme => {
 
   const stored = readStorage(THEME_KEY);
 
-  if (isTheme(stored)) {
-    return stored;
-  }
-
-  return 'dark';
+  return isTheme(stored) ? stored : 'dark';
 };
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
@@ -32,11 +28,14 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    writeStorage(THEME_KEY, theme);
   }, [theme]);
 
+  // Solo el cambio del visitante se guarda: la primera visita no fija ninguna preferencia.
   const toggleTheme = () => {
-    setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
+    const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
+
+    setTheme(nextTheme);
+    writeStorage(THEME_KEY, nextTheme);
   };
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;

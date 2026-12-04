@@ -14,7 +14,7 @@ export const CaseStudies = () => {
   return (
     <Section id="projects">
       <SectionHeading intro={t('projects.intro')} title={t('projects.title')} />
-      <div className="mt-12 space-y-6">
+      <div className="cases">
         {items.map((item) => (
           <Study
             decisionsLabel={t('projects.decisions')}

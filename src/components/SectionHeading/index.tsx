@@ -1,8 +1,15 @@
 import type { SectionHeadingProps } from './types';
 
+const commentMark = '//';
+
 export const SectionHeading = ({ intro, title }: SectionHeadingProps) => (
-  <div className="max-w-2xl">
-    <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-    <p className="text-muted mt-4 text-base leading-7">{intro}</p>
+  <div className="sec-head">
+    <h2 className="sec-title">{title}</h2>
+    {intro ? (
+      <p className="comment">
+        <span aria-hidden="true">{commentMark}</span>
+        <span>{intro}</span>
+      </p>
+    ) : null}
   </div>
 );

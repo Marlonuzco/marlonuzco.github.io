@@ -2,14 +2,24 @@ export default {
   about: {
     english: 'Inglés: intermedio alto (B2), técnico',
     facts: [
-      { label: 'Experiencia', value: '5 años' },
-      { label: 'Enfoque', value: 'Full Stack' },
-      { label: 'Formación', value: 'Bachiller en Ciencias · autodidacta' },
+      {
+        label: 'Experiencia',
+        value: '5 años',
+      },
+      {
+        label: 'Enfoque',
+        value: 'Full Stack',
+      },
+      {
+        label: 'Formación',
+        value: 'Bachiller en Ciencias · autodidacta',
+      },
     ],
     languagesTitle: 'Idiomas',
+    photoAlt: 'Retrato de Marlon José Uzcátegui',
     spanish: 'Español: nativo',
     summary:
-      'Tengo 5 años de experiencia construyendo y manteniendo aplicaciones web en producción. Cubro el ciclo completo: APIs REST, interfaces con muchos datos, autenticación, archivos, automatizaciones y despliegues por entorno, de la implementación y la revisión de código a QA y producción. Uso Cursor, Claude Code, Codex y OpenCode en ese flujo, y valido cada cambio con revisión, pruebas, linters y QA.',
+      'Tengo 5 años de experiencia construyendo y manteniendo aplicaciones web en producción. Cubro el ciclo completo: base de datos, APIs REST, interfaces con muchos datos, autenticación, archivos, automatizaciones y despliegues por entorno, de la implementación y la revisión de código a QA y producción. Uso Cursor, Claude Code, Codex y OpenCode en ese flujo, y valido cada cambio con revisión, pruebas, linters y QA.',
     title: 'Sobre mí',
   },
   contact: {
@@ -20,7 +30,8 @@ export default {
     intro:
       'Si quieres conversar sobre un proyecto o una oportunidad, puedes escribirme o revisar mi trabajo.',
     linkedin: 'LinkedIn',
-    linkedinHandle: 'linkedin.com/in/marlon-josé-uzcátegui-61a0a123b',
+    linkedinHandle: 'linkedin.com/in/marlon-uzcátegui-61a0a123b',
+    newTab: '(se abre en otra pestaña)',
     title: 'Contacto',
   },
   experience: {
@@ -29,42 +40,77 @@ export default {
       {
         company: 'Foco en obra',
         highlights: [
-          'Tras trabajar en la API de Node y en las dos versiones del frontend, construí solo FocoAcredita, el portal de acreditación de contratistas: frontend en React y TypeScript y API en Node.js, hoy en producción, con gestión de trabajadores, vehículos y centros de trabajo.',
-          'Diseñé la validación documental por contratista: trabajadores, vehículos y maquinarias, con control de vencimiento y requisitos por proceso de acreditación.',
-          'Desarrollé más de 20 módulos full stack de la plataforma principal, en español, inglés y portugués: costos, prevención, avance de obra, comercial y protocolos de calidad.',
-          'Diseñé las APIs REST de esos módulos con Node.js, Express y TypeScript sobre SQL Server, con JWT, roles y permisos, Azure Blob Storage y notificaciones por correo y WhatsApp.',
-          'Rehíce en una segunda versión el módulo de control y proyección de mano de obra, el de mayor complejidad.',
-          'Construí la versión inicial de PrevenIA, alertas de prevención de riesgos con IA a partir de cámaras en obra, de las alertas a los hallazgos.',
-          'Construí interfaces con gran volumen de datos: grids con edición en línea, un tree grid virtualizado propio, formularios multipaso y dashboards (Ant Design, KendoReact), con pruebas en Jest y Vitest.',
           'Hice code reviews y trabajé con clientes internos y externos, stakeholders, diseño (Figma) y QA.',
         ],
         location: 'Chile (Remoto)',
+        modules: [
+          {
+            items: [
+              'Lo construí yo solo, de punta a punta: frontend en React.js 19 y TypeScript y su API en Node.js, hoy en producción (14 páginas, unas 34.000 líneas; 155 de 157 commits del repositorio).',
+              'Incluye alta de cuenta y sesión; gestión de trabajadores, vehículos y centros de trabajo, con exportación a Excel; y el detalle del proceso de acreditación (requisitos, adjuntos, historial y mensajes).',
+              'Alertas de documentos vencidos o por vencer, aplazamientos, procesos periódicos, anexos y renovaciones; carga de archivos con previsualización PDF; textos legales en tres idiomas.',
+              'En el lado administrador de la misma línea, desarrollé flujos de procesos y plantillas, aprobaciones, invitaciones a proveedores, generación periódica y el administrador de contratistas.',
+            ],
+            title: 'FocoAcredita — portal de contratistas',
+          },
+          {
+            items: [
+              'Diseñé y construí la vista más compleja de la plataforma: un árbol jerárquico (Kendo TreeList) de profundidad libre, con 7 tipos de fila, columnas de mes dinámicas, agregados en el árbol y edición en línea y masiva.',
+              'La optimicé con virtualización de filas y columnas. En la API, 37 endpoints que consumen unos 41 procedimientos almacenados de SQL Server: cierre y apertura de períodos, traspaso a presupuesto con snapshots y exportación a Excel.',
+              'La primera versión fue de marzo a septiembre de 2026 y la segunda de julio a octubre de 2026. También desarrollé el resumen por cuenta de costo, ligado a esta vista.',
+            ],
+            title: 'Control y proyección de costos de mano de obra',
+          },
+          {
+            items: [
+              'Desarrollé la primera versión del módulo en la plataforma (frontend y API): alertas de prevención de riesgos asistidas por IA, alimentadas por cámaras en obra, con gestión de cámaras, monitor y gestión de alertas y hallazgos, historial y permisos por vista.',
+              'Agregué las notificaciones por WhatsApp y correo a los responsables de alertas y hallazgos.',
+            ],
+            title: 'PrevenIA',
+          },
+          {
+            items: [
+              'Aporté el módulo comercial, en frontend y API: alta y edición de proyectos y condiciones comerciales.',
+            ],
+            title: 'Comercial',
+          },
+          {
+            items: [
+              'Avance de obra: programa controlado, ingreso de avance, cierre y publicación.',
+              'En el frontend, desarrollé las vistas de protocolos de calidad, tarjetas vigentes, control de restricciones, enrolamiento y el módulo de ayudas.',
+            ],
+            title: 'Otros módulos de la plataforma',
+          },
+        ],
+        overview:
+          'Aporté 1.545 commits en la API Node.js (Express.js y TypeScript, que consume procedimientos almacenados de SQL Server) y en las dos versiones del frontend (React.js, TypeScript, Ant Design y KendoReact), en español, inglés y portugués.',
         period: 'Ago 2024 – Oct 2026',
-        role: 'Desarrollador Full Stack · Tiempo completo',
-        summary: 'Portal de acreditación, módulos de la plataforma y sus APIs, en producción.',
+        role: 'Desarrollador Full Stack · Tiempo completo · Remoto',
+        summary:
+          'Frontend y API Node.js en producción para una plataforma de gestión de proyectos de construcción: FocoAcredita, control y proyección de costos de mano de obra, PrevenIA, comercial y más.',
       },
       {
         company: 'La Fórmula',
         highlights: [
           'Diseñé la arquitectura y desarrollé el frontend y el backend de dos productos hoy en producción, con apoyo de otro desarrollador en el backend.',
-          'Signage System: plataforma de cartelería digital en tiempo real, en producción, con panel de administración, API y app reproductora (React, TypeScript, Socket.IO, Express, Prisma, PostgreSQL).',
-          'Río Frío Control Center: panel de gestión (API y dashboard en React) integrado con Chipax (finanzas), Buk (RR. HH.) y Rindegastos (gastos): cuentas por cobrar y por pagar, flujo de caja comprometido, propuestas de pago a proveedores e indicadores de dotación.',
+          'Signage System: plataforma de cartelería digital en tiempo real, en producción, con panel de administración, API y app reproductora (React.js, TypeScript, Socket.IO, Express.js, Prisma, PostgreSQL).',
+          'Río Frío Control Center: panel de gestión (API y dashboard en React.js) integrado con Chipax (finanzas), Buk (RR. HH.) y Rindegastos (gastos): cuentas por cobrar y por pagar, flujo de caja comprometido, propuestas de pago a proveedores e indicadores de dotación.',
         ],
         location: 'Chile (Remoto)',
         period: 'Feb 2026 – Sep 2026',
-        role: 'Desarrollador Full Stack · Freelance (por proyecto)',
+        role: 'Desarrollador Full Stack · Freelance por proyecto · Remoto',
         summary: 'Dos productos en producción para clientes de la consultora.',
       },
       {
         company: 'Talent360',
         highlights: [
-          'Desarrollé la generación automática de reportes PDF en el backend con Node.js, Express, Puppeteer y Handlebars, que redujo el tiempo de generación de horas a minutos.',
+          'Desarrollé la generación automática de reportes PDF en el backend con Node.js, Express.js, Puppeteer y Handlebars, que redujo el tiempo de generación de horas a minutos.',
           'Diseñé modelos de datos, migraciones y consultas de base de datos en PostgreSQL con Prisma ORM.',
-          'Construí vistas en React y TypeScript con búsqueda, filtros, paginación del lado del servidor y exportación a Excel.',
+          'Construí vistas en React.js y TypeScript con búsqueda, filtros, paginación del lado del servidor y exportación a Excel, que pasaron de tardar minutos a segundos.',
         ],
         location: 'España (Remoto)',
         period: 'Nov 2025 – Jun 2026',
-        role: 'Desarrollador Full Stack · Freelance (por horas)',
+        role: 'Desarrollador Full Stack · Freelance por horas · Remoto',
         summary: 'Reportes PDF, modelos de datos y pantallas de consulta.',
       },
       {
@@ -74,26 +120,36 @@ export default {
           'Desarrollé funcionalidades nuevas en el frontend, además del rediseño, y mantuve la aplicación en producción: corrección de errores e integración con el backend PHP/Symfony.',
         ],
         location: 'España (Remoto)',
-        period: 'Nov 2023 – Nov 2025',
-        role: 'Desarrollador Frontend · Freelance (por horas)',
+        period: 'Feb 2023 – Nov 2025',
+        role: 'Desarrollador Frontend · Freelance por horas · Remoto',
         summary: 'Interfaz rehecha y mantenida de un CRM que ya estaba en producción.',
       },
     ],
     title: 'Experiencia',
   },
   footer: {
-    note: 'Desarrollador Full Stack · React, TypeScript y Node.js',
+    note: 'Desarrollador Full Stack · JavaScript, TypeScript, React.js, React Native, Node.js, Express.js y PostgreSQL',
   },
   hero: {
     availability: 'Remoto · Disponible como contractor, freelance o tiempo completo',
+    codeAvailability: 'remoto · contractor, freelance o tiempo completo',
+    codeBuilds: 'software de punta a punta: base de datos, backend (APIs) y frontend',
     contact: 'Contactar',
     downloadCv: 'Descargar CV (ES)',
     name: 'Marlon José Uzcátegui Contreras',
     projects: 'Ver proyectos',
     role: 'Desarrollador Full Stack',
-    stack: 'React · TypeScript · Node.js',
+    stack: [
+      'JavaScript',
+      'TypeScript',
+      'React.js',
+      'React Native',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+    ],
     summary:
-      'Desarrollo software de punta a punta —API, datos e interfaz— para web, móvil y escritorio.',
+      'Desarrollo software de punta a punta: base de datos, backend (APIs) y frontend para web, móvil y escritorio.',
   },
   language: {
     en: 'EN',
@@ -102,7 +158,8 @@ export default {
   },
   meta: {
     description:
-      'Sitio web de Marlon Uzcátegui, desarrollador Full Stack. React, TypeScript y Node.js.',
+      'Sitio web de Marlon Uzcátegui, desarrollador Full Stack. JavaScript, TypeScript, React.js, React Native, Node.js, Express.js y PostgreSQL.',
+    imageAlt: 'Marlon Uzcátegui, desarrollador Full Stack, en una ventana de editor de código.',
     title: 'Marlon Uzcátegui — Desarrollador Full Stack',
   },
   nav: {
@@ -156,14 +213,14 @@ export default {
         ],
         id: 'operations-platform',
         problem:
-          'Había que incorporar un portal de acreditación y módulos nuevos a una aplicación que ya estaba en uso, abarcando API, interfaz, archivos y publicación.',
+          'Había que incorporar el control de costos de mano de obra, un portal de acreditación de contratistas y módulos nuevos a una aplicación que ya estaba en uso, abarcando API, interfaz, archivos y publicación.',
         solution:
-          'Implementé FocoAcredita y más de 20 módulos de punta a punta: APIs REST, pantallas orientadas a datos, carga de archivos, notificaciones e internacionalización en tres idiomas.',
+          'Construí la vista de control y proyección de costos de mano de obra y el portal de contratistas FocoAcredita, además de PrevenIA, comercial y otros módulos: APIs REST, pantallas orientadas a datos, carga de archivos, notificaciones e internacionalización en tres idiomas.',
         technologies: [
-          'React',
+          'React.js',
           'TypeScript',
           'Node.js',
-          'Express',
+          'Express.js',
           'SQL Server',
           'TypeORM',
           'JWT',
@@ -183,12 +240,12 @@ export default {
         problem:
           'El producto necesitaba generar reportes de forma repetible y consultar información sin depender de un proceso manual.',
         solution:
-          'Desarrollé la generación de PDF en el backend, que pasó de horas a minutos, y vistas con búsqueda, filtros, paginación y exportación.',
+          'Desarrollé la generación de PDF en el backend, que pasó de horas a minutos, y vistas con búsqueda, filtros, paginación y exportación que pasaron de tardar minutos a segundos.',
         technologies: [
-          'React',
+          'React.js',
           'TypeScript',
           'Node.js',
-          'Express',
+          'Express.js',
           'Puppeteer',
           'Handlebars',
           'PostgreSQL',
@@ -221,7 +278,7 @@ export default {
       {
         id: 'frontend',
         items: [
-          'React',
+          'React.js',
           'TypeScript',
           'JavaScript',
           'Next.js',
@@ -235,6 +292,7 @@ export default {
           'MUI',
           'KendoReact',
           'i18next',
+          'Twig (Symfony)',
           'HTML5',
           'CSS3',
         ],
@@ -242,7 +300,7 @@ export default {
       },
       {
         id: 'backend',
-        items: ['Node.js', 'Express', 'REST', 'Socket.IO', 'JWT', 'Zod', 'Twig', 'Puppeteer'],
+        items: ['Node.js', 'Express.js', 'REST', 'Socket.IO', 'JWT', 'Zod', 'Puppeteer'],
         title: 'Backend',
       },
       {

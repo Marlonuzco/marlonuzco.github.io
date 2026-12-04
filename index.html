@@ -1,57 +1,84 @@
 <!doctype html>
-<html lang="es">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Marlon Uzcátegui — Full Stack Developer</title>
     <meta
       name="description"
-      content="Sitio web de Marlon Uzcátegui, desarrollador Full Stack. React, TypeScript y Node.js."
+      content="Marlon Uzcátegui, Full Stack Developer. JavaScript, TypeScript, React.js, React Native, Node.js, Express.js, and PostgreSQL."
     />
     <meta name="author" content="Marlon José Uzcátegui Contreras" />
-    <meta property="og:title" content="Marlon Uzcátegui — Desarrollador Full Stack" />
+    <link rel="canonical" href="https://marlonuzco.github.io/" />
+    <meta property="og:site_name" content="Marlon Uzcátegui" />
+    <meta property="og:url" content="https://marlonuzco.github.io/" />
+    <meta property="og:title" content="Marlon Uzcátegui — Full Stack Developer" />
     <meta
       property="og:description"
-      content="Sitio web de Marlon Uzcátegui, desarrollador Full Stack. React, TypeScript y Node.js."
+      content="Marlon Uzcátegui, Full Stack Developer. JavaScript, TypeScript, React.js, React Native, Node.js, Express.js, and PostgreSQL."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:image" content="%BASE_URL%og-banner.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_419" />
+    <meta property="og:image" content="https://marlonuzco.github.io/og-banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Marlon Uzcátegui, Full Stack Developer, in a code editor window."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="%BASE_URL%og-banner.png" />
-    <title>Marlon Uzcátegui — Desarrollador Full Stack</title>
+    <meta name="twitter:title" content="Marlon Uzcátegui — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Marlon Uzcátegui, Full Stack Developer. JavaScript, TypeScript, React.js, React Native, Node.js, Express.js, and PostgreSQL."
+    />
+    <meta name="twitter:image" content="https://marlonuzco.github.io/og-banner.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Marlon Uzcátegui, Full Stack Developer, in a code editor window."
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Marlon José Uzcátegui Contreras",
+        "url": "https://marlonuzco.github.io/",
         "jobTitle": "Full Stack Developer",
         "email": "mailto:marlonjoseuzca@gmail.com",
         "knowsLanguage": ["es", "en"],
         "sameAs": [
           "https://github.com/Marlonuzco",
-          "https://www.linkedin.com/in/marlon-jos%C3%A9-uzc%C3%A1tegui-61a0a123b"
+          "https://www.linkedin.com/in/marlon-uzc%C3%A1tegui-61a0a123b/"
         ]
       }
     </script>
     <script>
+      // Primera visita: tema oscuro e inglés, sin seguir el sistema operativo ni el navegador.
+      // Después se respeta lo que el visitante eligió (guardado en localStorage).
       (function () {
-        try {
-          var theme = localStorage.getItem('portfolio-theme');
-          if (theme !== 'light' && theme !== 'dark') {
-            theme = 'dark';
-          }
-          document.documentElement.dataset.theme = theme;
+        var theme = 'dark';
+        var language = 'en';
 
-          var language = localStorage.getItem('portfolio-language');
-          if (language !== 'es' && language !== 'en') {
-            language = navigator.language.toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+        try {
+          var storedTheme = localStorage.getItem('portfolio-theme');
+          var storedLanguage = localStorage.getItem('portfolio-language');
+
+          if (storedTheme === 'light' || storedTheme === 'dark') {
+            theme = storedTheme;
           }
-          document.documentElement.lang = language;
+
+          if (storedLanguage === 'es' || storedLanguage === 'en') {
+            language = storedLanguage;
+          }
         } catch (error) {
-          document.documentElement.dataset.theme = 'dark';
-          document.documentElement.lang = 'es';
+          // Sin acceso a localStorage se mantienen los valores por defecto.
         }
+
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.lang = language;
       })();
     </script>
   </head>

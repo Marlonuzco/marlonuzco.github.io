@@ -4,10 +4,10 @@ export const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="border-line border-t px-5 py-8 sm:px-8">
-      <div className="text-muted mx-auto flex max-w-6xl flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
-        <p>{t('nav.shortName')}</p>
-        <p>{t('footer.note')}</p>
+    <footer className="site-footer">
+      <div className="site-wrap">
+        <span>{t('nav.shortName')}</span>
+        <span>{t('footer.note')}</span>
       </div>
     </footer>
   );

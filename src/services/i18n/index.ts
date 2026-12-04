@@ -5,21 +5,15 @@ import type { Language } from '@/services/i18n/types';
 
 import { LANGUAGE_KEY, readStorage, writeStorage } from '@/services/preferences';
 
+const DEFAULT_LANGUAGE: Language = 'en';
+
 const isLanguage = (value: null | string | undefined): value is Language =>
   value === 'en' || value === 'es';
 
 const getInitialLanguage = (): Language => {
   const stored = readStorage(LANGUAGE_KEY);
 
-  if (isLanguage(stored)) {
-    return stored;
-  }
-
-  if (typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('es')) {
-    return 'es';
-  }
-
-  return 'en';
+  return isLanguage(stored) ? stored : DEFAULT_LANGUAGE;
 };
 
 const loadTranslation = async (language: Language) => {
@@ -33,20 +27,25 @@ const loadTranslation = async (language: Language) => {
 };
 
 void i18n.use(initReactI18next).init({
-  fallbackLng: 'es',
+  fallbackLng: DEFAULT_LANGUAGE,
   interpolation: { escapeValue: false },
   lng: getInitialLanguage(),
   resources: {},
   supportedLngs: ['en', 'es'],
 });
 
-export const changeAppLanguage = async (language: Language) => {
+const changeAppLanguage = async (language: Language) => {
   if (!i18n.hasResourceBundle(language, 'translation')) {
     const translation = await loadTranslation(language);
     i18n.addResourceBundle(language, 'translation', translation, true, true);
   }
 
   await i18n.changeLanguage(language);
+};
+
+/** Cambio hecho por el visitante: se guarda para respetarlo en las próximas visitas. */
+export const chooseAppLanguage = async (language: Language) => {
+  await changeAppLanguage(language);
   writeStorage(LANGUAGE_KEY, language);
 };
 

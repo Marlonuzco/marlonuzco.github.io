@@ -45,7 +45,18 @@ La aplicación queda en `http://localhost:5173`.
 - `src/context`: tema claro y oscuro.
 - `public/translations`: textos en español e inglés.
 - `public/cv`: CV publicados en PDF.
-- `public/og-banner.png`: imagen para redes.
+- `public/og-banner.png`: imagen para redes (1200×630).
+- `public/images`: retrato opcional de «Sobre mí» (`marlon.jpg` y `marlon.webp`, 4:5, unos 800×1000 px).
+
+## Idioma y tema
+
+- Primera visita: tema oscuro e inglés. No se sigue la preferencia del sistema operativo ni del navegador.
+- Cuando el visitante cambia el idioma o el tema, la elección se guarda en `localStorage` (`portfolio-language` y `portfolio-theme`) y se respeta en las visitas siguientes. La primera visita no guarda nada.
+- `index.html` aplica ambos valores antes de pintar para evitar parpadeos, y `DocumentMeta` actualiza el título y las etiquetas de redes al cambiar de idioma.
+
+## Retrato
+
+«Sobre mí» muestra `public/images/marlon.webp` (con `marlon.jpg` de respaldo) dentro del panel `marlon.jpg`. Si el archivo no existe, se ve una silueta neutra, sin errores. Para actualizarlo basta reemplazar esos dos archivos por un retrato 4:5, de cabeza y hombros, de unos 800×1000 px.
 
 ## Convenciones
 

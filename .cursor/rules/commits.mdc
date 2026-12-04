@@ -1,0 +1,47 @@
+---
+description: Mensajes de commit en inglés, con las reglas actuales de commitlint
+alwaysApply: true
+---
+
+When generating a Git commit message, follow only this section. Do not apply it to code, chat, or other replies.
+
+Read the full staged diff. Write one message for that set. Do not mention anything that is not staged.
+
+The message is in English. The type is the one that matches the diff. The subject states what the change is and starts with a lowercase gerund: feat: adding ..., fix: fixing ..., docs: updating ....
+
+Commitlint rules this repo already enforces. A commit is rejected when any of these fail:
+
+- header-max-length: the first line is at most 100 characters. 200 is not the limit. 72 is not the limit. Count the line. If it is over 100, shorten it and count again.
+- header-trim: no leading or trailing spaces on the first line.
+- type-enum: build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test.
+- type-case: the type is lower case.
+- type-empty: the type is required.
+- subject-empty: the subject is required.
+- subject-full-stop: the subject does not end with a period.
+- subject-case: the subject is not sentence case, start case, PascalCase, or upper case. feat: adding ... passes. feat: Adding ... does not.
+- body-max-line-length: each body line is at most 100 characters.
+- footer-max-line-length: each footer line is at most 100 characters.
+
+Warnings. The commit is not rejected:
+
+- body-leading-blank: a blank line between the subject and the body.
+- footer-leading-blank: a blank line before the footer.
+
+Scope is optional: type(scope): subject. This config does not restrict scope case.
+
+Do not add limits commitlint does not have. Do not shorten the header to 72. Do not drop the test type. Do not forbid Co-authored-by.
+
+Invalid. The subject is Spanish and does not say the change with a lowercase gerund:
+
+feat: mejorar la accesibilidad y el SEO del sitio web
+
+- Cambiar el idioma del HTML a inglés y establecer el tema oscuro por defecto.
+- Actualizar las descripciones y títulos meta para reflejar mejor las habilidades y servicios ofrecidos.
+- Añadir soporte para imágenes de redes sociales y mejorar la estructura de datos para SEO.
+- Implementar almacenamiento local para preferencias de idioma y tema del usuario.
+- Reorganizar el contenido de la sección "Sobre mí" y mejorar la presentación de la experiencia laboral.
+- Eliminar iconos SVG no utilizados y optimizar el código de los componentes.
+
+Valid. 61 characters on the first line:
+
+feat: adding english as the default language and a dark theme

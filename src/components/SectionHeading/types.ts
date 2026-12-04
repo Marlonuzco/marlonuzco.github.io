@@ -1,4 +1,4 @@
 export type SectionHeadingProps = {
-  intro: string;
+  intro?: string;
   title: string;
 };

@@ -1,38 +1,47 @@
-import { Mail } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Github, Linkedin } from '@/assets/icons';
+import { EditorPane } from '@/components/EditorPane';
 import { ExternalLink } from '@/components/ExternalLink';
 import { Section } from '@/components/Section';
 import { SectionHeading } from '@/components/SectionHeading';
 import { contactLinks } from '@/utils/links';
 
-const cardClass = 'rounded-3xl border border-line bg-surface p-6 transition hover:border-primary';
-const iconClass = 'text-accent size-5';
-
 export const Contact = () => {
   const { t } = useTranslation();
+  const newTab = <span className="sr-only">{` ${t('contact.newTab')}`}</span>;
+  const arrow = (
+    <span className="arr">
+      <ArrowUpRight aria-hidden="true" size={16} />
+    </span>
+  );
 
   return (
     <Section id="contact">
       <SectionHeading intro={t('contact.intro')} title={t('contact.title')} />
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
-        <a className={cardClass} href={contactLinks.email}>
-          <Mail aria-hidden="true" className={iconClass} size={20} />
-          <p className="text-muted mt-4 text-sm">{t('contact.email')}</p>
-          <p className="mt-2 font-semibold break-all">{t('contact.address')}</p>
+      <EditorPane bodyClassName="tight rows" file="contact.sh">
+        <a className="ln row-link" href={contactLinks.email}>
+          <span className="k">{t('contact.email')}</span>
+          <span className="val">{t('contact.address')}</span>
+          {arrow}
         </a>
-        <ExternalLink className={cardClass} href={contactLinks.linkedin}>
-          <Linkedin aria-hidden="true" className={iconClass} />
-          <p className="text-muted mt-4 text-sm">{t('contact.linkedin')}</p>
-          <p className="mt-2 font-semibold break-all">{t('contact.linkedinHandle')}</p>
+        <ExternalLink className="ln row-link" href={contactLinks.linkedin}>
+          <span className="k">{t('contact.linkedin')}</span>
+          <span className="val">
+            {t('contact.linkedinHandle')}
+            {newTab}
+          </span>
+          {arrow}
         </ExternalLink>
-        <ExternalLink className={cardClass} href={contactLinks.github}>
-          <Github aria-hidden="true" className={iconClass} />
-          <p className="text-muted mt-4 text-sm">{t('contact.github')}</p>
-          <p className="mt-2 font-semibold break-all">{t('contact.githubHandle')}</p>
+        <ExternalLink className="ln row-link" href={contactLinks.github}>
+          <span className="k">{t('contact.github')}</span>
+          <span className="val">
+            {t('contact.githubHandle')}
+            {newTab}
+          </span>
+          {arrow}
         </ExternalLink>
-      </div>
+      </EditorPane>
     </Section>
   );
 };

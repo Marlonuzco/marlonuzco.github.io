@@ -1,6 +1,6 @@
 export default {
   about: {
-    english: 'Inglés: intermedio alto (B2), técnico',
+    english: 'Inglés: intermedio (B1), técnico',
     facts: [
       {
         label: 'Experiencia',
@@ -19,7 +19,7 @@ export default {
     photoAlt: 'Retrato de Marlon José Uzcátegui',
     spanish: 'Español: nativo',
     summary:
-      'Tengo 5 años de experiencia construyendo y manteniendo aplicaciones web en producción. Cubro el ciclo completo: base de datos, APIs REST, interfaces con muchos datos, autenticación, archivos, automatizaciones y despliegues por entorno, de la implementación y la revisión de código a QA y producción. Uso Cursor, Claude Code, Codex y OpenCode en ese flujo, y valido cada cambio con revisión, pruebas, linters y QA.',
+      'Tengo 5 años programando, 4 de ellos de forma profesional, construyendo y manteniendo aplicaciones web en producción. Cubro el ciclo completo: base de datos, APIs REST, interfaces con muchos datos, autenticación, archivos, automatizaciones y despliegues por entorno, de la implementación y la revisión de código a QA y producción. Uso Cursor, Claude Code, Codex y OpenCode en ese flujo, y valido cada cambio con revisión, pruebas, linters y QA.',
     title: 'Sobre mí',
   },
   contact: {
@@ -69,7 +69,7 @@ export default {
           },
           {
             items: [
-              'Diseñé y construí la vista más compleja de la plataforma: un árbol jerárquico (Kendo TreeList) de profundidad libre, con 7 tipos de fila, columnas de mes dinámicas, agregados en el árbol y edición en línea y masiva.',
+              'Diseñé y construí una de las vistas más complejas de la plataforma: un árbol jerárquico (Kendo TreeList) de profundidad libre, con 7 tipos de fila, columnas de mes dinámicas, agregados en el árbol y edición en línea y masiva.',
               'La optimicé con virtualización de filas y columnas. En la API, 37 endpoints que consumen unos 41 procedimientos almacenados de SQL Server: cierre y apertura de períodos, traspaso a presupuesto con snapshots y exportación a Excel.',
               'La primera versión fue de marzo a septiembre de 2026 y la segunda de julio a octubre de 2026. También desarrollé el resumen por cuenta de costo, ligado a esta vista.',
             ],
@@ -77,7 +77,7 @@ export default {
           },
           {
             items: [
-              'Desarrollé la primera versión del módulo en la plataforma (frontend y API): alertas de prevención de riesgos asistidas por IA, alimentadas por cámaras en obra, con gestión de cámaras, monitor y gestión de alertas y hallazgos, historial y permisos por vista.',
+              'Construí la versión inicial de PrevenIA, módulo de alertas de prevención de riesgos con IA a partir de cámaras en obra: interfaces, grillas y consumo de datos, desde las alertas hasta los hallazgos.',
               'Agregué las notificaciones por WhatsApp y correo a los responsables de alertas y hallazgos.',
             ],
             title: 'PrevenIA',
@@ -108,7 +108,7 @@ export default {
         highlights: [
           'Diseñé la arquitectura y desarrollé el frontend y el backend de dos productos hoy en producción, con apoyo de otro desarrollador en el backend.',
           'Signage System: plataforma de cartelería digital en tiempo real, en producción, con panel de administración, API y app reproductora (React.js, TypeScript, Socket.IO, Express.js, Prisma, PostgreSQL).',
-          'Río Frío Control Center: panel de gestión (API y dashboard en React.js) integrado con Chipax (finanzas), Buk (RR. HH.) y Rindegastos (gastos): cuentas por cobrar y por pagar, flujo de caja comprometido, propuestas de pago a proveedores e indicadores de dotación.',
+          'Río Frío Control Center: panel de gestión (API y dashboard en React.js y Next.js) integrado con Chipax (finanzas), Buk (RR. HH.) y Rindegastos (gastos): cuentas por cobrar y por pagar, flujo de caja comprometido, propuestas de pago a proveedores e indicadores de dotación.',
         ],
         location: 'Chile (Remoto)',
         period: 'Feb 2026 – Sep 2026',
@@ -118,7 +118,7 @@ export default {
       {
         company: 'Talent360',
         highlights: [
-          'Desarrollé la generación automática de reportes PDF en el backend con Node.js, Express.js, Puppeteer y Handlebars, que redujo el tiempo de generación de horas a minutos.',
+          'Desarrollé la generación automática de reportes PDF en el backend con Node.js, Express.js, Puppeteer y Handlebars, que redujo el tiempo de generación de un par de minutos a segundos.',
           'Diseñé modelos de datos, migraciones y consultas de base de datos en PostgreSQL con Prisma ORM.',
           'Construí vistas en React.js y TypeScript con búsqueda, filtros, paginación del lado del servidor y exportación a Excel, que pasaron de tardar minutos a segundos.',
         ],
@@ -229,7 +229,7 @@ export default {
         problem:
           'Había que incorporar el control de costos de mano de obra, un portal de acreditación de contratistas y módulos nuevos a una aplicación que ya estaba en uso, abarcando API, interfaz, archivos y publicación.',
         solution:
-          'Construí la vista de control y proyección de costos de mano de obra y el portal de contratistas FocoAcredita, además de PrevenIA, comercial y otros módulos: APIs REST, pantallas orientadas a datos, carga de archivos, notificaciones e internacionalización en tres idiomas.',
+          'Construí la vista de control y proyección de costos de mano de obra y el portal de contratistas FocoAcredita, además del módulo comercial y otros módulos: APIs REST, pantallas orientadas a datos, carga de archivos, notificaciones e internacionalización en tres idiomas. La primera versión de PrevenIA fueron interfaces, grillas y consumo de datos.',
         technologies: [
           'React.js',
           'TypeScript',
@@ -254,7 +254,7 @@ export default {
         problem:
           'El producto necesitaba generar reportes de forma repetible y consultar información sin depender de un proceso manual.',
         solution:
-          'Desarrollé la generación de PDF en el backend, que pasó de horas a minutos, y vistas con búsqueda, filtros, paginación y exportación que pasaron de tardar minutos a segundos.',
+          'Desarrollé la generación de PDF en el backend, que pasó de un par de minutos a segundos, y vistas con búsqueda, filtros, paginación y exportación que pasaron de tardar minutos a segundos.',
         technologies: [
           'React.js',
           'TypeScript',
@@ -306,7 +306,6 @@ export default {
           'MUI',
           'KendoReact',
           'i18next',
-          'Twig (Symfony)',
           'HTML5',
           'CSS3',
         ],

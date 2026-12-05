@@ -1,6 +1,6 @@
 export default {
   about: {
-    english: 'English: upper-intermediate (B2), technical',
+    english: 'English: intermediate (B1), technical',
     facts: [
       {
         label: 'Experience',
@@ -19,7 +19,7 @@ export default {
     photoAlt: 'Portrait of Marlon José Uzcátegui',
     spanish: 'Spanish: native',
     summary:
-      'I have 5 years of experience building and maintaining production web applications. I cover the full cycle: databases, REST APIs, data-heavy interfaces, authentication, files, automations, and environment-based deployments, from implementation and code review through QA and production. I use Cursor, Claude Code, Codex, and OpenCode in that workflow, and I validate each change with review, tests, linters, and QA.',
+      'I have 5 years of programming experience, 4 of them professionally, building and maintaining production web applications. I cover the full cycle: databases, REST APIs, data-heavy interfaces, authentication, files, automations, and environment-based deployments, from implementation and code review through QA and production. I use Cursor, Claude Code, Codex, and OpenCode in that workflow, and I validate each change with review, tests, linters, and QA.',
     title: 'About',
   },
   contact: {
@@ -69,7 +69,7 @@ export default {
           },
           {
             items: [
-              "I designed and built the platform's most complex view: an unlimited-depth hierarchical tree (Kendo TreeList) with 7 row types, dynamic month columns, tree aggregates, and inline and bulk editing.",
+              "I designed and built one of the platform's most complex views: an unlimited-depth hierarchical tree (Kendo TreeList) with 7 row types, dynamic month columns, tree aggregates, and inline and bulk editing.",
               'I optimized it with row and column virtualization. On the API, 37 endpoints that call about 41 SQL Server stored procedures: period close and open, transfer-to-budget snapshots, and Excel export.',
               'Version 1 ran from March to September 2026 and version 2 from July to October 2026. I also built the cost-account summary tied to this view.',
             ],
@@ -77,7 +77,7 @@ export default {
           },
           {
             items: [
-              'I built the first version of the module on the platform side (frontend and API): AI-assisted risk-prevention alerts fed by on-site cameras, with camera management, an alerts monitor, alerts and findings management, history, and view-level permissions.',
+              'I built the initial version of PrevenIA, an AI risk-prevention alert module from on-site cameras: interfaces, grids, and data consumption, from alerts to findings.',
               'I added WhatsApp and email notifications to the people responsible for alerts and findings.',
             ],
             title: 'PrevenIA',
@@ -108,7 +108,7 @@ export default {
         highlights: [
           'Designed the architecture and built the frontend and backend of two products now in production, with another developer supporting the backend.',
           'Signage System: real-time digital signage platform, in production, with an admin panel, API, and player app (React.js, TypeScript, Socket.IO, Express.js, Prisma, PostgreSQL).',
-          'Río Frío Control Center: management dashboard (API and React.js frontend) integrating Chipax (finance), Buk (HR), and Rindegastos (expenses): accounts receivable and payable, committed cash flow, supplier payment proposals, and headcount KPIs.',
+          'Río Frío Control Center: management dashboard (API and React.js and Next.js frontend) integrating Chipax (finance), Buk (HR), and Rindegastos (expenses): accounts receivable and payable, committed cash flow, supplier payment proposals, and headcount KPIs.',
         ],
         location: 'Chile (Remote)',
         period: 'Feb 2026 – Sep 2026',
@@ -118,7 +118,7 @@ export default {
       {
         company: 'Talent360',
         highlights: [
-          'Developed automated PDF report generation on the backend using Node.js, Express.js, Puppeteer, and Handlebars, cutting generation time from hours to minutes.',
+          'Developed automated PDF report generation on the backend using Node.js, Express.js, Puppeteer, and Handlebars, cutting generation time from a couple of minutes to seconds.',
           'Designed data models, migrations, and database queries in PostgreSQL using Prisma ORM.',
           'Built React.js and TypeScript views with search, filtering, server-side pagination, and Excel export, cutting load time from minutes to seconds.',
         ],
@@ -228,7 +228,7 @@ export default {
         problem:
           'Labor cost control, a contractor accreditation portal, and new modules had to land in an application people were already using, across the API, interface, files, and release.',
         solution:
-          'I built the labor cost control and forecasting view and the FocoAcredita contractor portal, plus PrevenIA, commercial, and other modules: REST APIs, data-heavy screens, file uploads, notifications, and internationalization in three languages.',
+          'I built the labor cost control and forecasting view and the FocoAcredita contractor portal, plus the commercial module and other modules: REST APIs, data-heavy screens, file uploads, notifications, and internationalization in three languages. The first version of PrevenIA was interfaces, grids, and data consumption.',
         technologies: [
           'React.js',
           'TypeScript',
@@ -253,7 +253,7 @@ export default {
         problem:
           'The product needed repeatable reports and a way to query information without a manual process.',
         solution:
-          'I built backend PDF generation that went from hours to minutes, and views with search, filters, pagination, and export that went from minutes to seconds.',
+          'I built backend PDF generation that went from a couple of minutes to seconds, and views with search, filters, pagination, and export that went from minutes to seconds.',
         technologies: [
           'React.js',
           'TypeScript',
@@ -305,7 +305,6 @@ export default {
           'MUI',
           'KendoReact',
           'i18next',
-          'Twig (Symfony)',
           'HTML5',
           'CSS3',
         ],
